@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vũ Nguyên Vinh</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel+Decorative:wght@400;700&family=DM+Mono:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --gold: #c9a84c;
+        --gold-light: #e8d08a;
+        --gold-dark: #8a6a1f;
+        --cream: #f5efe0;
+        --deep: #0d0a06;
+        --deep2: #1a1208;
+        --teal: #4ecdc4;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--deep);
+        font-family: "Cormorant Garamond", serif;
+        overflow-x: hidden;
+      }
+
+      /* ── STARS ── */
+      .stars {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .star {
+        position: absolute;
+        background: var(--gold-light);
+        border-radius: 50%;
+        opacity: 0;
+        animation: twinkle var(--dur) ease-in-out infinite var(--delay);
+      }
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0.5);
+        }
+        50% {
+          opacity: var(--max-op);
+          transform: scale(1);
+        }
+      }
+
+      /* ── HERO ── */
+      .hero {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+      }
+
+      .ring-outer {
+        position: relative;
+        width: 540px;
+        height: 540px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ring-outer::before,
+      .ring-outer::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid var(--gold-dark);
+        animation: rotate-ring 18s linear infinite;
+      }
+      .ring-outer::before {
+        width: 100%;
+        height: 100%;
+        border-top-color: var(--gold);
+        border-right-color: transparent;
+        border-bottom-color: var(--gold);
+        border-left-color: transparent;
+      }
+      .ring-outer::after {
+        width: 88%;
+        height: 88%;
+        border-top-color: transparent;
+        border-right-color: var(--gold-light);
+        border-bottom-color: transparent;
+        border-left-color: var(--gold-light);
+        animation-direction: reverse;
+        animation-duration: 12s;
+      }
+      @keyframes rotate-ring {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .card {
+        position: relative;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: radial-gradient(
+          ellipse at 30% 30%,
+          #2a1f08,
+          var(--deep2) 60%,
+          #0a0703
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+          0 0 60px rgba(201, 168, 76, 0.18),
+          0 0 120px rgba(201, 168, 76, 0.08),
+          inset 0 0 40px rgba(0, 0, 0, 0.6);
+        border: 1px solid rgba(201, 168, 76, 0.25);
+        animation: card-breathe 6s ease-in-out infinite;
+      }
+      @keyframes card-breathe {
+        0%,
+        100% {
+          box-shadow:
+            0 0 60px rgba(201, 168, 76, 0.18),
+            0 0 120px rgba(201, 168, 76, 0.08),
+            inset 0 0 40px rgba(0, 0, 0, 0.6);
+        }
+        50% {
+          box-shadow:
+            0 0 80px rgba(201, 168, 76, 0.28),
+            0 0 160px rgba(201, 168, 76, 0.14),
+            inset 0 0 40px rgba(0, 0, 0, 0.6);
+        }
+      }
+
+      .ornament {
+        font-size: 1.1rem;
+        color: var(--gold);
+        letter-spacing: 0.4em;
+        opacity: 0.7;
+        margin-bottom: 18px;
+        animation: fade-in 2.5s ease forwards;
+      }
+      .name-wrap {
+        text-align: center;
+        animation: rise-in 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      @keyframes rise-in {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 0.7;
+        }
+      }
+
+      .name-viet {
+        font-family: "Cinzel Decorative", serif;
+        font-size: 1rem;
+        letter-spacing: 0.35em;
+        color: var(--gold-light);
+        opacity: 0.8;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 8px;
+      }
+      .name-main {
+        font-family: "Cinzel Decorative", serif;
+        font-size: 2.6rem;
+        font-weight: 700;
+        background: linear-gradient(
+          135deg,
+          var(--gold-dark) 0%,
+          var(--gold) 40%,
+          var(--gold-light) 60%,
+          var(--gold) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1.1;
+        filter: drop-shadow(0 2px 8px rgba(201, 168, 76, 0.4));
+        display: block;
+      }
+      .name-sub {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 0.95rem;
+        letter-spacing: 0.5em;
+        color: var(--gold);
+        opacity: 0.55;
+        margin-top: 12px;
+        display: block;
+        font-style: italic;
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 14px 0;
+        animation: fade-in 3s ease forwards;
+      }
+      .divider-line {
+        width: 50px;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+      }
+      .divider-diamond {
+        width: 6px;
+        height: 6px;
+        background: var(--gold);
+        transform: rotate(45deg);
+        box-shadow: 0 0 6px var(--gold);
+      }
+
+      .particle {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: var(--gold);
+        border-radius: 50%;
+        animation: float-up var(--pdur) ease-in infinite var(--pdelay);
+        opacity: 0;
+      }
+      @keyframes float-up {
+        0% {
+          transform: translateY(60px) translateX(0) scale(0);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(-200px) translateX(var(--px)) scale(0.3);
+          opacity: 0;
+        }
+      }
+
+      /* Scroll cue */
+      .scroll-cue {
+        position: absolute;
+        bottom: 32px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        color: var(--gold);
+        opacity: 0.4;
+        font-size: 0.7rem;
+        letter-spacing: 0.35em;
+        font-family: "DM Mono", monospace;
+        animation: bounce 2.4s ease-in-out infinite;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(8px);
+        }
+      }
+
+      /* ── INFO SECTION ── */
+      .info-section {
+        position: relative;
+        z-index: 1;
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 72px 32px 140px;
+      }
+
+      .section-label {
+        font-family: "DM Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.4em;
+        color: var(--gold);
+        opacity: 0.45;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.75s ease,
+          transform 0.75s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* About */
+      .about-heading {
+        font-family: "Cinzel Decorative", serif;
+        font-size: 1.75rem;
+        background: linear-gradient(90deg, var(--gold), var(--gold-light));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 18px;
+      }
+      .about-text {
+        font-size: 1.15rem;
+        line-height: 1.9;
+        color: rgba(245, 239, 224, 0.7);
+        font-weight: 300;
+        max-width: 680px;
+      }
+      .about-text em {
+        color: var(--gold-light);
+        font-style: italic;
+        -webkit-text-fill-color: var(--gold-light);
+      }
+
+      .gold-rule {
+        width: 100%;
+        height: 1px;
+        margin: 56px 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold-dark) 20%,
+          var(--gold) 50%,
+          var(--gold-dark) 80%,
+          transparent
+        );
+        opacity: 0.35;
+      }
+
+      /* Status */
+      .status-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 56px;
+        flex-wrap: wrap;
+      }
+      .status-badge {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(78, 205, 196, 0.07);
+        border: 1px solid rgba(78, 205, 196, 0.28);
+        border-radius: 999px;
+        padding: 9px 20px;
+        font-family: "DM Mono", monospace;
+        font-size: 0.75rem;
+        color: var(--teal);
+        letter-spacing: 0.05em;
+      }
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--teal);
+        box-shadow: 0 0 8px var(--teal);
+        animation: pulse-dot 1.8s ease-in-out infinite;
+      }
+      @keyframes pulse-dot {
+        0%,
+        100% {
+          box-shadow: 0 0 8px var(--teal);
+        }
+        50% {
+          box-shadow: 0 0 18px var(--teal);
+        }
+      }
+      .loc-badge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(201, 168, 76, 0.18);
+        border-radius: 999px;
+        padding: 9px 20px;
+        font-family: "DM Mono", monospace;
+        font-size: 0.75rem;
+        color: rgba(245, 239, 224, 0.38);
+        letter-spacing: 0.05em;
+      }
+
+      /* Tech grid */
+      .tech-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 14px;
+        margin-bottom: 56px;
+      }
+      .tech-card {
+        background: linear-gradient(
+          135deg,
+          rgba(42, 31, 8, 0.85),
+          rgba(26, 18, 8, 0.97)
+        );
+        border: 1px solid rgba(201, 168, 76, 0.18);
+        border-radius: 10px;
+        padding: 18px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        transition:
+          transform 0.25s,
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+      .tech-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(201, 168, 76, 0.5);
+        box-shadow: 0 10px 32px rgba(201, 168, 76, 0.13);
+      }
+      .tech-icon {
+        font-size: 1.5rem;
+      }
+      .tech-name {
+        font-family: "DM Mono", monospace;
+        font-size: 0.78rem;
+        color: var(--gold-light);
+        letter-spacing: 0.05em;
+      }
+      .tech-tag {
+        font-size: 0.68rem;
+        color: var(--gold);
+        opacity: 0.5;
+        font-style: italic;
+      }
+
+      /* ── FAB ── */
+      .fab {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: var(--gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--deep);
+        font-size: 30px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(201, 168, 76, 0.4);
+        border: none;
+        z-index: 100;
+        transition:
+          transform 0.3s ease,
+          background 0.3s ease;
+      }
+      .fab:hover {
+        transform: scale(1.1) rotate(90deg);
+        background: var(--gold-light);
+      }
+
+      /* ── DIALOG ── */
+      dialog {
+        background: var(--deep2);
+        border: 1px solid var(--gold);
+        border-radius: 12px;
+        padding: 30px;
+        color: var(--gold-light);
+        margin: auto;
+        box-shadow: 0 0 30px rgba(201, 168, 76, 0.3);
+        font-family: "Cormorant Garamond", serif;
+        min-width: 320px;
+      }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(5px);
+      }
+      .dialog-header {
+        font-family: "Cinzel Decorative", serif;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        text-align: center;
+        border-bottom: 1px solid var(--gold-dark);
+        padding-bottom: 10px;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 25px;
+      }
+      label {
+        letter-spacing: 0.1em;
+        font-style: italic;
+      }
+      input[type="text"] {
+        background: transparent;
+        border: 1px solid var(--gold-dark);
+        padding: 12px;
+        color: white;
+        border-radius: 4px;
+        outline: none;
+        transition: border-color 0.3s;
+      }
+      input[type="text"]:focus {
+        border-color: var(--gold);
+      }
+      .btn-save {
+        background: var(--gold);
+        color: var(--deep);
+        border: none;
+        padding: 12px 25px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-family: "Cinzel Decorative", serif;
+        font-weight: bold;
+        width: 100%;
+        transition: opacity 0.3s;
+      }
+      .btn-save:hover {
+        opacity: 0.9;
+      }
+      .btn-close {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        background: none;
+        border: none;
+        color: var(--gold);
+        font-size: 20px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars" id="stars"></div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="ring-outer">
+        <div class="card" id="card">
+          <div class="ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+          <div class="name-wrap" style="animation-delay: 0.4s">
+            <span class="name-viet">Họ và tên</span>
+            <div class="divider">
+              <div class="divider-line"></div>
+              <div class="divider-diamond"></div>
+              <div class="divider-line"></div>
+            </div>
+            <span class="name-main">Vũ Nguyên<br />Vinh</span>
+            <div class="divider" style="margin-top: 14px">
+              <div class="divider-line"></div>
+              <div class="divider-diamond"></div>
+              <div class="divider-line"></div>
+            </div>
+            <span class="name-sub">Việt Nam</span>
+          </div>
+          <div
+            class="ornament"
+            style="margin-top: 18px; margin-bottom: 0; animation-delay: 1s"
+          >
+            ✦ &nbsp; ✦ &nbsp; ✦
+          </div>
+        </div>
+      </div>
+      <div class="scroll-cue">
+        <span>scroll</span>
+        <svg
+          width="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- INFO -->
+    <section class="info-section">
+      <div class="reveal status-row">
+        <div class="status-badge">
+          <div class="status-dot"></div>
+          Open to Opportunities
+        </div>
+        <div class="loc-badge">📍 Việt Nam</div>
+      </div>
+
+      <div class="reveal" style="margin-bottom: 56px">
+        <div class="section-label">// about me</div>
+        <h2 class="about-heading">Mobile Developer</h2>
+        <p class="about-text">
+          Final-year <em>Information Technology</em> student with a strong
+          passion for <em>mobile application development</em>. I build
+          cross-platform and native apps using <em>Flutter</em>,
+          <em>React Native</em>, and <em>Android (Kotlin)</em>, with hands-on
+          experience integrating <em>RESTful APIs</em> and collaborating via
+          <em>Git</em>. Through academic and personal projects I've developed
+          solid skills in mobile UI craftsmanship and application logic.
+        </p>
+      </div>
+
+      <div class="gold-rule"></div>
+
+      <div class="reveal">
+        <div class="section-label">// tech stack</div>
+        <h2 class="about-heading">Skills &amp; Technologies</h2>
+        <div class="tech-grid">
+          <div class="tech-card">
+            <div class="tech-icon">🐦</div>
+            <div class="tech-name">Flutter</div>
+            <div class="tech-tag">Cross-platform</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon">⚛️</div>
+            <div class="tech-name">React Native</div>
+            <div class="tech-tag">Cross-platform</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon">🤖</div>
+            <div class="tech-name">Android / Kotlin</div>
+            <div class="tech-tag">Native Mobile</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon">🔗</div>
+            <div class="tech-name">RESTful API</div>
+            <div class="tech-tag">Integration</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon">🌿</div>
+            <div class="tech-name">Git</div>
+            <div class="tech-tag">Version Control</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon">🎨</div>
+            <div class="tech-name">Mobile UI</div>
+            <div class="tech-tag">Design & Logic</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gold-rule"></div>
+
+      <div class="reveal">
+        <div class="section-label">// career goal</div>
+        <h2 class="about-heading">What I'm Looking For</h2>
+        <p class="about-text">
+          I'm actively seeking a <em>Mobile Developer Intern</em> or
+          <em>Fresher</em> position where I can apply my skills in a real-world
+          environment, collaborate with experienced developers, and contribute
+          meaningfully to products that reach real users — while continuously
+          leveling up my craft.
+        </p>
+      </div>
+    </section>
+
+    <!-- FAB -->
+    <button class="fab" id="openDialog">+</button>
+
+    <!-- DIALOG -->
+    <dialog id="taskDialog">
+      <button class="btn-close" id="closeDialog">&times;</button>
+      <div class="dialog-header">Thêm Công Việc</div>
+      <form id="taskForm">
+        <div class="form-group">
+          <label for="taskName">Nhập tên công việc</label>
+          <input
+            type="text"
+            id="taskName"
+            name="name"
+            required
+            placeholder="Ví dụ: Học Spring Boot..."
+          />
+        </div>
+        <button type="submit" class="btn-save">Save</button>
+      </form>
+    </dialog>
+
+    <script>
+      // Stars
+      const starsEl = document.getElementById("stars");
+      for (let i = 0; i < 120; i++) {
+        const s = document.createElement("div");
+        s.className = "star";
+        const size = Math.random() * 2 + 0.5;
+        s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%;--dur:${3 + Math.random() * 5}s;--delay:${Math.random() * 6}s;--max-op:${0.2 + Math.random() * 0.5};`;
+        starsEl.appendChild(s);
+      }
+
+      // Particles
+      const card = document.getElementById("card");
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        const angle = Math.random() * 360;
+        const r = 130 + Math.random() * 60;
+        const x = Math.cos((angle * Math.PI) / 180) * r;
+        const y = Math.sin((angle * Math.PI) / 180) * r;
+        p.style.cssText = `left:calc(50% + ${x}px);top:calc(50% + ${y}px);--pdur:${3 + Math.random() * 4}s;--pdelay:${Math.random() * 5}s;--px:${(Math.random() - 0.5) * 60}px;`;
+        card.appendChild(p);
+      }
+
+      // Scroll reveal
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+
+      // Dialog
+      const dialog = document.getElementById("taskDialog");
+      document.getElementById("openDialog").onclick = () => dialog.showModal();
+      document.getElementById("closeDialog").onclick = () => dialog.close();
+
+      document.getElementById("taskForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        try {
+          const response = await fetch("/tasks", {
+            method: "POST",
+            body: formData,
+          });
+          if (response.ok) {
+            alert("Đã lưu công việc thành công!");
+            e.target.reset();
+            dialog.close();
+          } else {
+            alert("Có lỗi xảy ra khi lưu!");
+          }
+        } catch (error) {
+          console.error("Error:", error);
+          alert("Không thể kết nối với server!");
+        }
+      };
+    </script>
+  </body>
+</html>
